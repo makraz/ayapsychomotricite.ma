@@ -1,0 +1,27 @@
+# Workers static assets response headers: https://developers.cloudflare.com/workers/static-assets/headers/
+
+# Machine-readable resources for AI agents and crawlers (RFC 8288 Link). Browsers ignore these.
+/
+  Link: </llms.txt>; rel="alternate"; type="text/markdown"; title="Aya Alaoui El Hadari - agent-friendly index"
+  Link: </index.md>; rel="alternate"; type="text/markdown"; title="Page d'accueil en markdown"
+  Link: </.well-known/agent-skills/index.json>; rel="https://agentskills.io/rel/skills-index"
+  Link: </sitemap-index.xml>; rel="sitemap"; type="application/xml"
+
+/ar/
+  Link: </llms.txt>; rel="alternate"; type="text/markdown"; title="Aya Alaoui El Hadari - agent-friendly index"
+  Link: </ar/index.md>; rel="alternate"; type="text/markdown"; title="Arabic page as markdown"
+  Link: </.well-known/agent-skills/index.json>; rel="https://agentskills.io/rel/skills-index"
+  Link: </sitemap-index.xml>; rel="sitemap"; type="application/xml"
+
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+/llms.txt
+  Content-Type: text/markdown; charset=utf-8
+
+/.well-known/agent-skills/*
+  Cache-Control: public, max-age=3600
+
+/.well-known/agent-skills/index.json
+  Content-Type: application/json

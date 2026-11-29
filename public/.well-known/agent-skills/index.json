@@ -1,0 +1,17 @@
+{
+  "$schema": "https://agentskills.io/schema/v0.2.0/skills-index.json",
+  "version": "0.2.0",
+  "publisher": {
+    "name": "Cabinet de Psychomotricité Aya Alaoui El Hadari",
+    "url": "https://ayapsychomotricite.ma/"
+  },
+  "skills": [
+    {
+      "name": "ayapsychomotricite-site-overview",
+      "type": "site-overview",
+      "description": "Find the services, FAQ, address and appointment contacts of the Aya Alaoui El Hadari psychomotor therapy practice (Marrakech) through the site's French and Arabic markdown pages.",
+      "url": "https://ayapsychomotricite.ma/.well-known/agent-skills/site-overview/SKILL.md",
+      "sha256": "339154f6c81710ec6bb6cc63d082aec664044adf01a8317b691b377e1b864f5b"
+    }
+  ]
+}
