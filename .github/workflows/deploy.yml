@@ -1,0 +1,61 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One deploy at a time; a newer push supersedes an in-flight run.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Secrets cannot be referenced directly in a step-level `if`, so surface presence as a plain
+    # boolean here. This exposes only whether the token exists, never its value.
+    env:
+      HAS_CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Type check
+        run: pnpm check
+
+      - name: Build
+        run: pnpm build
+
+      # The tests read dist/ (head tags, markdown twins, sitemap, agent files) and test the www redirect, so they run after the build.
+      - name: Tests
+        run: pnpm test
+
+      # wrangler.jsonc: worker/index.js (www → apex 301) in front of the static assets in ./dist.
+      #
+      # Gated on the token existing. Without the gate, wrangler fails with an unhelpful
+      # "exit code 1" on every single push, which trains everyone to ignore red builds. A skip
+      # with a warning is honest signal: check, build and tests still ran and still gate the branch.
+      - name: Deploy to Cloudflare Workers
+        if: env.HAS_CF_TOKEN == 'true'
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4.1.3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+
+      - name: Explain a skipped deploy
+        if: env.HAS_CF_TOKEN != 'true'
+        run: |
+          echo "::warning title=Deploy skipped::CLOUDFLARE_API_TOKEN is not set, so nothing was published. Create a token (Cloudflare → My Profile → API Tokens → 'Edit Cloudflare Workers'), run 'gh secret set CLOUDFLARE_API_TOKEN', then re-run this workflow. Until then, deploy manually with 'pnpm deploy'."
