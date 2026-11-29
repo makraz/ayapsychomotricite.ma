@@ -1,0 +1,61 @@
+---
+// Document shell shared by every page: <html>/<head>, SEO, icons, analytics, WebMCP, skip link.
+// Same structure as makraz.com's BaseLayout; the page chrome (header, footer) lives in Base.astro.
+import SEO from '../components/seo/SEO.astro';
+import Analytics from '../components/seo/Analytics.astro';
+import WebMcp from '../components/seo/WebMcp.astro';
+
+export type Locale = 'fr' | 'ar';
+
+interface Props {
+  lang: Locale;
+  path: string; // e.g. '/ar/'
+  title: string;
+  description?: string;
+  ogDescription?: string;
+  noindex?: boolean;
+  jsonLd?: Array<Record<string, unknown>>;
+}
+const { lang, path, title, description, ogDescription, noindex, jsonLd } = Astro.props;
+const skip = { fr: 'Aller au contenu', ar: 'انتقل إلى المحتوى' }[lang];
+---
+<!doctype html>
+<html lang={lang} dir={lang === 'ar' ? 'rtl' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <SEO lang={lang} path={path} title={title} description={description} ogDescription={ogDescription} noindex={noindex} jsonLd={jsonLd} />
+    <meta name="theme-color" content="#5f7a6b" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <slot name="head" />
+    <Analytics websiteId="d98b4e0c-78a5-455e-94ce-b05b3d8303ef" domains={['ayapsychomotricite.ma', 'www.ayapsychomotricite.ma']} />
+    <WebMcp />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">{skip}</a>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  /* Off-screen above the page until focused; vertical, so it never adds scroll in RTL. */
+  .skip-link {
+    position: absolute;
+    inset-inline-start: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.6rem 1.2rem;
+    border-radius: 999px;
+    background: #43594d;
+    color: #fdfdfb;
+    font: 15px Jost, Tajawal, sans-serif;
+    text-decoration: none;
+    transition: top 150ms ease;
+  }
+  .skip-link:focus-visible { top: 1rem; color: #fdfdfb; }
+  /* <main> takes focus from the skip link; no ring around the whole page */
+  main:focus { outline: none; }
+</style>

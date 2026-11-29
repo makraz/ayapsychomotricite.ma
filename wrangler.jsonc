@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "ayapsychomotricite-ma",
+  "compatibility_date": "2026-11-20",
+  // Static site in dist/ (astro build). The tiny script only answers the www → apex 301, so it runs first on every request.
+  "main": "./worker/index.js",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "ayapsychomotricite.ma", "custom_domain": true },
+    { "pattern": "www.ayapsychomotricite.ma", "custom_domain": true }
+  ],
+  "observability": {
+    "logs": { "enabled": true, "head_sampling_rate": 1, "invocation_logs": true, "persist": true },
+    "traces": { "enabled": true, "head_sampling_rate": 1, "persist": true }
+  }
+}

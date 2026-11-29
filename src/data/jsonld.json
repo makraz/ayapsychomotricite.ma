@@ -1,0 +1,393 @@
+{
+  "@context": "https://schema.org",
+  "graph": [
+    {
+      "@type": "MedicalBusiness",
+      "@id": "https://ayapsychomotricite.ma/#cabinet",
+      "name": "Cabinet de Psychomotricité Aya Alaoui El Hadari",
+      "alternateName": "عيادة العلاج النفسي الحركي آية العلوي الحضري",
+      "description": "Cabinet de psychomotricité et de graphothérapie à Marrakech : bilan psychomoteur, troubles Dys, TDA/H, TSA, stimulation précoce, préparation à l'accouchement et prévention gériatrique. Consultations sur rendez-vous.",
+      "url": "https://ayapsychomotricite.ma/",
+      "image": [
+        "https://ayapsychomotricite.ma/og-image.png"
+      ],
+      "logo": "https://ayapsychomotricite.ma/assets/img/logo.png",
+      "telephone": "+212601162806",
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "appointments",
+          "telephone": "+212601162806",
+          "availableLanguage": [
+            "fr",
+            "ar"
+          ]
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer service",
+          "telephone": "+212524201944",
+          "availableLanguage": [
+            "fr",
+            "ar"
+          ]
+        }
+      ],
+      "priceRange": "$$",
+      "currenciesAccepted": "MAD",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Capital Business Center, 44 angle rue El Azhari et rue Errouda, 4e étage, bureau 12",
+        "addressLocality": "Marrakech",
+        "addressRegion": "Marrakech-Safi",
+        "postalCode": "40000",
+        "addressCountry": "MA"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 31.6426985,
+        "longitude": -8.0115894
+      },
+      "hasMap": "https://www.google.com/maps?cid=2468907300138277904",
+      "areaServed": {
+        "@type": "City",
+        "name": "Marrakech"
+      },
+      "knowsLanguage": [
+        "fr",
+        "ar"
+      ],
+      "knowsAbout": [
+        "Psychomotricité",
+        "Bilan psychomoteur",
+        "Graphothérapie",
+        "Dysgraphie",
+        "Troubles Dys",
+        "TDA/H",
+        "Trouble du spectre de l'autisme",
+        "Stimulation précoce",
+        "Maladie d'Alzheimer",
+        "Prévention des chutes"
+      ],
+      "sameAs": [
+        "https://www.instagram.com/ayapsychomotricite/",
+        "https://www.facebook.com/ayapsychomotricite",
+        "https://www.google.com/maps?cid=2468907300138277904"
+      ],
+      "founder": {
+        "@id": "https://ayapsychomotricite.ma/#aya"
+      },
+      "employee": {
+        "@id": "https://ayapsychomotricite.ma/#aya"
+      },
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Bilan psychomoteur"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Troubles Dys & apprentissages"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Rééducation psychomotrice"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "TDA/H — TSA — IMC — Trisomie"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Stimulation précoce & prévention"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Accompagnement parental"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Graphothérapie"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Préparation à l'accouchement"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Maladies gériatriques"
+          }
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://ayapsychomotricite.ma/#aya",
+      "name": "Aya Alaoui El Hadari",
+      "alternateName": "آية العلوي الحضري",
+      "jobTitle": "Psychomotricienne et graphothérapeute",
+      "worksFor": {
+        "@id": "https://ayapsychomotricite.ma/#cabinet"
+      },
+      "knowsLanguage": [
+        "fr",
+        "ar"
+      ],
+      "knowsAbout": [
+        "Psychomotricité",
+        "Graphothérapie"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://ayapsychomotricite.ma/#website",
+      "url": "https://ayapsychomotricite.ma/",
+      "name": "Cabinet de Psychomotricité Aya Alaoui El Hadari",
+      "inLanguage": [
+        "fr",
+        "ar"
+      ],
+      "publisher": {
+        "@id": "https://ayapsychomotricite.ma/#cabinet"
+      }
+    }
+  ],
+  "page": {
+    "fr": {
+      "@type": [
+        "WebPage",
+        "FAQPage"
+      ],
+      "@id": "https://ayapsychomotricite.ma/#page",
+      "url": "https://ayapsychomotricite.ma/",
+      "inLanguage": "fr",
+      "isPartOf": {
+        "@id": "https://ayapsychomotricite.ma/#website"
+      },
+      "about": {
+        "@id": "https://ayapsychomotricite.ma/#cabinet"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Qu'est-ce que la psychomotricité ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La psychomotricité s'intéresse aux liens entre le corps, le mouvement et le psychisme. Elle aide à développer ou restaurer les compétences motrices, cognitives et émotionnelles, à tout âge de la vie."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quelle est la différence entre un psychomotricien et un kinésithérapeute ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le kinésithérapeute rééduque surtout la fonction physique : muscles, articulations, respiration. Le psychomotricien travaille sur le lien entre le corps, le mouvement et le psychisme : coordination, tonus, schéma corporel, attention et émotions. Les deux approches sont complémentaires."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Qu'est-ce que la graphothérapie ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La graphothérapie est la rééducation de l'écriture. Elle s'adresse aux enfants dès le CP, aux adolescents et aux adultes dont l'écriture est lente, illisible, fatigante ou douloureuse, et travaille la posture, la tenue du stylo, le tonus et la fluidité du tracé."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "À qui s'adresse la prise en charge ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Aux bébés, enfants, adolescents, adultes et personnes âgées : troubles Dys, TDA/H, TSA, IMC, trisomie, stimulation précoce, préparation à l'accouchement, maladies gériatriques…"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "À partir de quel âge peut-on consulter un psychomotricien ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dès la naissance. Le cabinet accompagne les bébés (stimulation précoce), les enfants, les adolescents, les adultes et les personnes âgées."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment se déroule la première séance ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La première rencontre est consacrée au bilan psychomoteur : entretien, observations et tests adaptés. Il permet de définir ensemble un projet d'accompagnement personnalisé."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien de temps dure une séance ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Une séance dure généralement entre 30 et 45 minutes, selon l'âge et les besoins de la personne. La fréquence du suivi est définie ensemble après le bilan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Faut-il une prescription médicale ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non, vous pouvez consulter directement. Le cabinet travaille toutefois en lien avec les médecins, orthophonistes et écoles lorsque c'est utile, dans une approche pluridisciplinaire."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Les parents assistent-ils aux séances ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pour les tout-petits, la présence d'un parent est souvent la bienvenue. Pour les plus grands, un temps d'échange est prévu en fin de séance, et un accompagnement parental peut être proposé."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Où se trouve le cabinet de psychomotricité ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le cabinet se trouve à Marrakech : Capital Business Center, 44 angle rue El Azhari et rue Errouda, 4ᵉ étage, bureau N°12, Marrakech 40000, Maroc."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment prendre rendez-vous ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les consultations se font uniquement sur rendez-vous, par téléphone au 06 01 16 28 06, sur WhatsApp, via Instagram @ayapsychomotricite ou sur Facebook."
+          }
+        }
+      ]
+    },
+    "ar": {
+      "@type": [
+        "WebPage",
+        "FAQPage"
+      ],
+      "@id": "https://ayapsychomotricite.ma/ar/#page",
+      "url": "https://ayapsychomotricite.ma/ar/",
+      "inLanguage": "ar",
+      "isPartOf": {
+        "@id": "https://ayapsychomotricite.ma/#website"
+      },
+      "about": {
+        "@id": "https://ayapsychomotricite.ma/#cabinet"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ما هو العلاج النفسي الحركي؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "يهتم العلاج النفسي الحركي بالعلاقة بين الجسد والحركة والنفس. يساعد على تطوير أو استعادة القدرات الحركية والمعرفية والانفعالية في جميع مراحل العمر."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ما الفرق بين أخصائي العلاج النفسي الحركي وأخصائي العلاج الطبيعي؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "يركّز أخصائي العلاج الطبيعي أساسًا على الوظيفة الجسدية: العضلات والمفاصل والتنفس. أما أخصائي العلاج النفسي الحركي فيشتغل على العلاقة بين الجسد والحركة والنفس: التناسق، التوتر العضلي، مخطط الجسد، الانتباه والانفعالات. المقاربتان متكاملتان."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ما هي معالجة الخط؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "معالجة الخط هي إعادة تأهيل الكتابة. تتوجّه للأطفال ابتداءً من السنة الأولى ابتدائي، وللمراهقين والبالغين الذين تكون كتابتهم بطيئة أو غير مقروءة أو متعبة أو مؤلمة، وتشتغل على الجلسة ومسك القلم والتوتر العضلي وانسيابية الخط."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "لمن يوجَّه هذا التكفل؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "للرضّع والأطفال والمراهقين والبالغين وكبار السن: اضطرابات التعلم، فرط الحركة، طيف التوحد، الشلل الدماغي، الثلاثي الصبغي، التحفيز المبكر، التهييء للولادة وأمراض الشيخوخة…"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "من أي سن يمكن استشارة أخصائي العلاج النفسي الحركي؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "منذ الولادة. تستقبل العيادة الرضّع (التحفيز المبكر) والأطفال والمراهقين والبالغين وكبار السن."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كيف تجري الحصة الأولى؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تُخصَّص الجلسة الأولى للتقييم النفسي الحركي: مقابلة وملاحظات واختبارات ملائمة، لنحدد معًا مشروع مرافقة شخصيًا."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كم تدوم الحصة؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تدوم الحصة عادة بين 30 و45 دقيقة حسب العمر والاحتياجات. تُحدَّد وتيرة المتابعة معًا بعد التقييم."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل أحتاج إلى وصفة طبية؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "لا، يمكنكم الاستشارة مباشرة. لكن العيادة تعمل بتنسيق مع الأطباء وأخصائيي النطق والمدارس عند الحاجة، في إطار مقاربة متعددة التخصصات."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "هل يحضر الوالدان الحصص؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بالنسبة للصغار جدًا، حضور أحد الوالدين مرحَّب به غالبًا. أما الأكبر سنًا، فيُخصَّص وقت للتبادل في نهاية الحصة، مع إمكانية اقتراح مرافقة والدية."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "أين توجد العيادة؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "توجد العيادة بمراكش: Capital Business Center، 44 زاوية شارع الأزهري وشارع الروضة، الطابق الرابع، مكتب رقم 12، مراكش 40000، المغرب."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "كيف أحجز موعدًا؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "الاستشارة بموعد مسبق فقط، عبر الهاتف 06 01 16 28 06، أو واتساب، أو إنستغرام @ayapsychomotricite، أو فيسبوك."
+          }
+        }
+      ]
+    }
+  }
+}

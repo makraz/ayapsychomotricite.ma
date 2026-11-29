@@ -1,0 +1,37 @@
+---
+// WebMCP: exposes the site's content as agent-callable tools to in-browser AI assistants
+// (navigator.modelContext.provideContext, https://webmachinelearning.github.io/webmcp/).
+// The site is one page per language, so every tool returns that page's markdown twin, generated at
+// build time from the final HTML (/index.md, /ar/index.md); the description says which part answers it.
+// Feature-detected: a no-op in browsers without the API. Same pattern as palmarena.ma and makraz.com.
+---
+<script is:inline>
+  (() => {
+    const mc = navigator.modelContext;
+    if (!mc || typeof mc.provideContext !== 'function') return;
+    const pageLang = document.documentElement.lang === 'ar' ? 'ar' : 'fr';
+    const input = {
+      type: 'object',
+      properties: { lang: { type: 'string', enum: ['fr', 'ar'], description: 'Language of the returned page (French or Arabic). Defaults to the current page.' } },
+      additionalProperties: false,
+    };
+    const execute = async ({ lang } = {}) => {
+      const res = await fetch((lang || pageLang) === 'ar' ? '/ar/index.md' : '/index.md', { headers: { Accept: 'text/markdown' } });
+      if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+      return { content: [{ type: 'text', text: await res.text() }] };
+    };
+    const tool = (name, description) => ({ name, description, inputSchema: input, execute });
+    try {
+      mc.provideContext({
+        tools: [
+          tool('get-services', 'Services of the psychomotor therapy and graphotherapy practice of Aya Alaoui El Hadari in Marrakech: psychomotor assessment, Dys disorders, ADHD, autism, early stimulation, parental guidance, graphotherapy, childbirth preparation, geriatric care. Returns the site page as markdown; see the "Soins & accompagnements" and "Expertises" sections.'),
+          tool('get-faq', 'Frequently asked questions: what psychomotor therapy and graphotherapy are, who it is for, from what age, first session, session length, prescription, parents in sessions, location, booking. Returns the site page as markdown; see the "Questions fréquentes" section.'),
+          tool('get-contact', 'Contact and appointment details: address (Capital Business Center, Marrakech), phone and WhatsApp numbers, Instagram, Facebook, consultations by appointment only. Returns the site page as markdown; see the "Contact" section.'),
+          tool('get-about', 'About the practitioner, Aya Alaoui El Hadari, psychomotor therapist and graphotherapist, her approach, the practice rooms and Google reviews. Returns the site page as markdown; see the "À propos", "Le cabinet" and reviews sections.'),
+        ],
+      });
+    } catch {
+      // Provider rejected the registration; nothing to recover.
+    }
+  })();
+</script>

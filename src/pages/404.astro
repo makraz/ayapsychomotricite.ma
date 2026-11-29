@@ -1,12 +1,10 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page introuvable — Cabinet de Psychomotricité Aya Alaoui El Hadari</title>
-<meta name="robots" content="noindex, follow">
-<meta name="theme-color" content="#5f7a6b">
-<style>
+---
+// Served with a 404 status for unknown paths (wrangler.jsonc: not_found_handling "404-page").
+// Self-contained styles, unchanged from the hand-written 404.html; no site CSS or web fonts.
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout lang="fr" path="/404/" title="Page introuvable — Cabinet de Psychomotricité Aya Alaoui El Hadari" noindex>
+  <style is:inline slot="head">
   *{margin:0;padding:0;box-sizing:border-box}
   body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:8vh 6vw;
        background:#f7f6f1;color:#2c332e;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -20,13 +18,8 @@
   a.ghost{padding:13px 22px;border:1px solid #c6ccc3;border-radius:999px;font-size:15px;color:#2c332e;text-decoration:none}
   a.ghost:hover{border-color:#5f7a6b}
   .ar{font-size:14px;color:#7d8a80;direction:rtl;margin-top:4px}
-</style>
-<!-- Umami (umami.codestika.com): page views + replays/heatmaps; the recorder loads only on the live hostnames -->
-<script defer src="https://umami.codestika.com/script.js" data-website-id="d98b4e0c-78a5-455e-94ce-b05b3d8303ef" data-domains="ayapsychomotricite.ma,www.ayapsychomotricite.ma"></script>
-<script>if(['ayapsychomotricite.ma','www.ayapsychomotricite.ma'].includes(location.hostname)){var s=document.createElement('script');s.defer=true;s.src='https://umami.codestika.com/recorder.js';s.setAttribute('data-website-id','d98b4e0c-78a5-455e-94ce-b05b3d8303ef');document.head.appendChild(s)}</script>
-</head>
-<body>
-  <main>
+  </style>
+  <main id="main" tabindex="-1">
     <span class="eyebrow">Erreur 404</span>
     <h1>Cette page n’existe pas</h1>
     <p>Le lien que vous avez suivi est peut-être incorrect ou la page a été déplacée.
@@ -37,5 +30,4 @@
     </div>
     <p class="ar" lang="ar" dir="rtl">هذه الصفحة غير موجودة — <a href="/ar/" style="color:#5f7a6b">العودة إلى الصفحة الرئيسية</a></p>
   </main>
-</body>
-</html>
+</BaseLayout>

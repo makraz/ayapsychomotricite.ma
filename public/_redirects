@@ -1,0 +1,2 @@
+# Workers html_handling alone would answer 307 for the no-slash form; keep it a permanent redirect.
+/ar /ar/ 301

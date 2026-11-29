@@ -1,0 +1,29 @@
+---
+// Page layout: the hand-written pages' frame (header, <main>, footer, WhatsApp button) on top of BaseLayout.
+import '../styles/global.css';
+import BaseLayout, { type Locale } from './BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import jsonld from '../data/jsonld.json';
+
+interface Props {
+  lang: Locale;
+  title: string;
+  description: string;
+  ogDescription: string;
+}
+const { lang, title, description, ogDescription } = Astro.props;
+const path = lang === 'fr' ? '/' : '/ar/';
+// One @graph per page: the cabinet, practitioner and website nodes are shared; the page/FAQ node is per locale.
+const graph = { '@context': jsonld['@context'], '@graph': [...jsonld.graph, jsonld.page[lang]] };
+const font = lang === 'fr' ? 'Jost' : 'Tajawal';
+---
+<BaseLayout lang={lang} path={path} title={title} description={description} ogDescription={ogDescription} jsonLd={[graph]}>
+  <div style={`font-family: ${font}, sans-serif; color: #2c332e; background: #f7f6f1; min-height: 100vh`}>
+    <Header lang={lang} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </div>
+</BaseLayout>
